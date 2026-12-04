@@ -1,0 +1,42 @@
+{
+  "tool": "@axe-core/playwright 4.14.0",
+  "tags": [
+    "wcag2a",
+    "wcag2aa",
+    "wcag21a",
+    "wcag21aa",
+    "wcag22aa"
+  ],
+  "routes": [
+    "/",
+    "/cases",
+    "/case/cipher/board",
+    "/case/cipher/evidence",
+    "/case/cipher/matrix",
+    "/case/cipher/timeline",
+    "/case/cipher/interrogation",
+    "/case/cipher/verdict",
+    "/case-builder"
+  ],
+  "scannedStates": [
+    "/",
+    "/cases",
+    "/case/cipher/board",
+    "/case/cipher/evidence",
+    "/case/cipher/matrix",
+    "/case/cipher/timeline",
+    "/case/cipher/interrogation",
+    "/case/cipher/verdict",
+    "/case-builder",
+    "board with accessible network expanded",
+    "evidence examined",
+    "matrix entry selected",
+    "timeline reordered",
+    "interview response recorded",
+    "verdict feedback announced",
+    "creator with imported case",
+    "creator with validation errors"
+  ],
+  "violationCount": 0,
+  "violations": []
+}

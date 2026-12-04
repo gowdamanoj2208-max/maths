@@ -1,0 +1,22 @@
+# Dependencies and generated output
+/node_modules/
+/dist/
+/coverage/
+*.tsbuildinfo
+
+# Local environment and deployment metadata
+.env
+.env.*
+!.env.example
+*.local
+.vercel/
+
+# Browser test output
+/test-results/
+/playwright-report/
+/.playwright-results/
+/.playwright-results-release/
+
+# Operating system files
+.DS_Store
+Thumbs.db
