@@ -4,6 +4,37 @@
 
 ![CrimeMatrix investigation graph showing mixed relationship directions and evidence states](docs/screenshots/graph-directions-and-styles.png)
 
+## Problem and proposed solution
+
+Graph theory and matrix methods can feel abstract when taught only as symbols and small disconnected exercises. CrimeMatrix gives those ideas a fictional investigation context: players reveal records, inspect how the evidence-visible relationship network changes, calculate matrix and graph properties, then explain what the results support and what they cannot prove.
+
+The application is a client-side, single-player learning game. It uses five authored fictional mysteries, evidence-gated interviews and timelines, interactive graph and matrix tools, and a scored evidence-supported verdict. All people, accounts, locations, institutions, and incidents are fictional.
+
+## Technology stack
+
+- React 19, TypeScript, and Vite 8 for the browser application and production build.
+- React Router 7 for the nine client-side route types.
+- Cytoscape.js for the interactive investigation network.
+- Zustand for case-scoped local progress and creator storage.
+- Vitest and Testing Library for unit/component checks; Playwright and axe-core for browser and accessibility checks.
+- Vercel static hosting configuration; no application backend, paid API, or database is required.
+
+## System architecture
+
+Canonical case data lives in `src/data/cases.ts`. Pure matrix, graph, and validation logic is in `src/engine/`. React route views derive the evidence-visible network from case data plus player discoveries in the Zustand store. The board's Cytoscape graph and Matrix Intelligence calculations consume the same visible entities and relationships. Browser storage keeps each investigation, drafts, published custom cases, and isolated playtests; imported JSON is parsed and structurally validated as data.
+
+## Available mysteries
+
+| Mystery | Case-specific mathematics task |
+| --- | --- |
+| The Vanishing Cipher | Count exact two-edge walks from Mara to the North Archive. |
+| The Midnight Gallery | Find a minimum-edge path from Theo to the Portrait Room. |
+| The Phantom Transaction | Check for a directed direct link from Luca to the signed batch header. |
+| The Silent Laboratory | Calculate the rank of the evidence-visible adjacency matrix. |
+| The Blackout Protocol | Count weakly connected components in the current network. |
+
+Each case also has alternate witness clue progression and an authored solution supported by multiple records. Network structure and centrality organize leads; they do not determine guilt.
+
 ## What works in the current build
 
 - Nine route types: landing, case archive, investigation board, evidence review, Matrix Intelligence, timeline, interrogation, verdict, and case creator.
@@ -54,6 +85,15 @@ Vite serves the app. Vercel route rewrites are configured in vercel.json.
 - **Error recovery:** An application-level React error boundary provides an accessible alert and a return-to-landing control; its fallback is covered by a unit test.
 - **Dependency review:** Direct dependencies are pinned to exact package-lock versions; unused `framer-motion` and `recharts` were removed. `npm audit --offline` found zero known vulnerabilities in its cached data. Online audit requests could not reach `registry.npmjs.org`, so the cached result is not a current registry check.
 - **Release limits:** No hosted deployment was performed. Automated axe results do not certify WCAG conformance; manual screen-reader output, physical-device behavior, and independent human fairness/playability remain open. No Vercel project link or deployment authorization is available here. See [IMPLEMENTATION_CHECKLIST.md](IMPLEMENTATION_CHECKLIST.md), [docs/CASE_DESIGN.md](docs/CASE_DESIGN.md), and `docs/verification/`.
+
+## Project handover documents
+
+- [Project report](PROJECT_REPORT.md)
+- [Viva guide: 30 questions and answers](VIVA_GUIDE.md)
+- [Five-minute presentation script](PRESENTATION_SCRIPT.md)
+- [Implementation checklist](IMPLEMENTATION_CHECKLIST.md)
+- [Mathematics reference](docs/MATHEMATICS.md)
+- [Case design and human playtest questionnaire](docs/CASE_DESIGN.md)
 
 ## Mathematical model
 
